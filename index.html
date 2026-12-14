@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patas &amp; Miminhos · Petsitting, Dog Walking &amp; Pet Driver em Coimbra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --petrol: #14464B;
+      --petrol-dark: #0E3337;
+      --petrol-soft: #1D5C62;
+      --cream: #FDF3E4;
+      --cream-card: #FFF9F0;
+      --mustard: #F8C136;
+      --mustard-hover: #E6AE1E;
+      --coral: #FA6767;
+      --mint: #9ED2CE;
+      --ink: #14464B;
+      --ink-muted: #426468;
+      --border-soft: rgba(20, 70, 75, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 70, 75, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(248, 193, 54, 0.25);
+      color: var(--cream);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--cream);
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+
+    .brand span.city {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mustard);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.9;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--mustard);
+      opacity: 1;
+    }
+
+    .btn-top {
+      background: var(--mustard);
+      color: var(--petrol-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: var(--mustard-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero + Booking Split */
+    .hero {
+      background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      color: var(--cream);
+      padding: 40px 0 56px;
+      border-bottom: 4px solid var(--mustard);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 36px;
+        align-items: center;
+      }
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.2rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      color: var(--mustard);
+      font-style: italic;
+    }
+
+    .hero p.lead {
+      color: rgba(253, 243, 228, 0.9);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+
+    .quick-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 243, 228, 0.18);
+      color: var(--cream);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Booking Box right in Hero */
+    .booking-box {
+      background: var(--cream-card);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+      border: 2px solid var(--mustard);
+    }
+
+    .booking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .booking-header h2 {
+      font-size: 1.45rem;
+      color: var(--petrol);
+    }
+
+    .status-open {
+      background: rgba(158, 210, 206, 0.35);
+      color: var(--petrol);
+      border: 1px solid var(--mint);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .form-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--petrol);
+      margin-bottom: 5px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(20, 70, 75, 0.22);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--petrol);
+    }
+
+    .driver-extra {
+      display: none;
+      background: rgba(158, 210, 206, 0.22);
+      border: 1px dashed var(--petrol);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .driver-extra.active {
+      display: block;
+    }
+
+    .summary-strip {
+      margin-top: 14px;
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .summary-strip .price-big {
+      font-family: 'Fraunces', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--petrol);
+    }
+
+    .summary-strip .note-small {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .action-row {
+        grid-template-columns: 1.3fr 0.7fr;
+      }
+    }
+
+    .btn-wa {
+      background: var(--mustard);
+      color: var(--petrol-dark);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-wa:hover {
+      background: var(--mustard-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-mail {
+      background: var(--petrol);
+      color: var(--cream);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-mail:hover {
+      background: var(--petrol-soft);
+    }
+
+    .next-step-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      color: var(--petrol);
+    }
+
+    /* Quem Somos */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    .photo-frame-big {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid var(--petrol);
+      background: var(--petrol-soft);
+      box-shadow: 0 18px 36px rgba(20, 70, 75, 0.16);
+    }
+
+    @media (min-width: 860px) {
+      .photo-frame-big {
+        height: 560px;
+      }
+    }
+
+    .photo-frame-big img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--cream);
+      background: linear-gradient(155deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+    }
+
+    .photo-fallback.hidden {
+      display: none;
+    }
+
+    .btn-upload-photo {
+      margin-top: 12px;
+      background: var(--mustard);
+      color: var(--petrol-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .about-copy p {
+      color: var(--ink-muted);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-box {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--petrol);
+      margin-bottom: 3px;
+    }
+
+    .mini-box span {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Services */
+    .services-wrap {
+      background: var(--petrol);
+      color: var(--cream);
+    }
+
+    .services-wrap .section-head h2 {
+      color: var(--cream);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .srv-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(253, 243, 228, 0.16);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .srv-card.featured {
+      background: rgba(248, 193, 54, 0.12);
+      border-color: var(--mustard);
+    }
+
+    .srv-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .srv-card h3 {
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .srv-price {
+      color: var(--mustard);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .srv-card p {
+      font-size: 0.86rem;
+      color: rgba(253, 243, 228, 0.85);
+    }
+
+    .btn-pick {
+      width: 100%;
+      background: var(--cream);
+      color: var(--petrol-dark);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-pick:hover {
+      background: var(--mustard);
+      transform: translateY(-1px);
+    }
+
+    /* Preçário simples */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .price-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .price-card h3 {
+      font-size: 1.25rem;
+      color: var(--petrol);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed rgba(20, 70, 75, 0.12);
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-row strong {
+      color: var(--petrol);
+      font-weight: 800;
+    }
+
+    .info-banner {
+      margin-top: 20px;
+      background: rgba(158, 210, 206, 0.28);
+      border: 1.5px solid var(--mint);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--petrol);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--petrol-dark);
+      color: var(--cream);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--mustard);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <svg width="36" height="36" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#1D6B73" stroke="#F8C136" stroke-width="4" stroke-dasharray="5 6"/>
+          <circle cx="52" cy="64" r="24" fill="#F2C285"/>
+          <ellipse cx="32" cy="54" rx="8" ry="16" transform="rotate(18 32 54)" fill="#D99B5A"/>
+          <ellipse cx="72" cy="54" rx="8" ry="16" transform="rotate(-18 72 54)" fill="#D99B5A"/>
+          <path d="M33 77 Q52 89 71 77 L67 91 Q52 97 37 91 Z" fill="#FA6767"/>
+          <circle cx="44" cy="60" r="3" fill="#14464B"/>
+          <circle cx="60" cy="60" r="3" fill="#14464B"/>
+          <ellipse cx="52" cy="67" rx="4.5" ry="3.2" fill="#14464B"/>
+          <circle cx="77" cy="70" r="16" fill="#F4943E"/>
+          <polygon points="65,58 68,45 75,55" fill="#F4943E"/>
+          <polygon points="89,58 86,45 79,55" fill="#F4943E"/>
+          <circle cx="72" cy="68" r="2.3" fill="#14464B"/>
+          <circle cx="82" cy="68" r="2.3" fill="#14464B"/>
+          <polygon points="77,71 74.5,74.5 79.5,74.5" fill="#FA6767"/>
+        </svg>
+        <div>
+          Patas &amp; Miminhos
+          <span class="city">Coimbra</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#quem-somos">Quem Somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#precos">Preços</a>
+        <a href="#marcar">Marcar</a>
+      </nav>
+
+      <a href="#marcar" class="btn-top">Marcar já</a>
+    </div>
+  </header>
+
+  <!-- HERO + MARCAÇÃO RÁPIDA -->
+  <section class="hero" id="marcar">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill-tag">🐾 Coimbra e arredores</span>
+        <h1>Marcação simples para quem cuida do teu <em>patudo</em>.</h1>
+        <p class="lead">
+          Passeios, visitas ao domicílio, dormida, exóticos e transporte <strong>Pet Driver</strong>. Escolhe o dia e o horário/bloco que precisas e envia o pedido num instante.
+        </p>
+        <div class="quick-badges">
+          <span class="quick-badge">✓ Até 5 km incluídos</span>
+          <span class="quick-badge">✓ Exóticos ao mesmo preço</span>
+          <span class="quick-badge">✓ Carro próprio (Pet Driver)</span>
+        </div>
+      </div>
+
+      <div class="booking-box">
+        <div class="booking-header">
+          <h2>Pedir Marcação</h2>
+          <span class="status-open">Agenda aberta · Escolhe o bloco</span>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-grid-2">
+            <div>
+              <label for="petType">Tipo de animal</label>
+              <select id="petType">
+                <option value="Cão">Cão</option>
+                <option value="Gato">Gato</option>
+                <option value="Animal exótico">Animal exótico (coelho, hamster, porquinho, furão...)</option>
+                <option value="Outro">Outro animal</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="serviceType">Serviço</label>
+              <select id="serviceType">
+                <option value="Dog Walking">Dog Walking</option>
+                <option value="Visita ao domicílio">Visita ao domicílio</option>
+                <option value="Petsitting com dormida">Petsitting com dormida (20h–8h)</option>
+                <option value="Pet Driver">Pet Driver (transporte de carro)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top: 12px;">
+            <div id="durationWrap">
+              <label for="durationOption">Duração / Bloco</label>
+              <select id="durationOption"></select>
+            </div>
+
+            <div>
+              <label for="dateInput">Dia pretendido</label>
+              <input type="date" id="dateInput" required />
+            </div>
+
+            <div>
+              <label for="slotInput">Horário / Bloco</label>
+              <select id="slotInput">
+                <option value="Manhã (08h–12h)">Manhã (08h–12h)</option>
+                <option value="Almoço / Meio-dia (12h–15h)">Almoço / Meio-dia (12h–15h)</option>
+                <option value="Tarde (15h–19h)">Tarde (15h–19h)</option>
+                <option value="Fim de tarde / Início de noite (18h–21h)">Fim de tarde (18h–21h)</option>
+                <option value="Noite / Dormida (20h–08h)">Noite / Dormida (20h–08h)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="driverExtra" class="driver-extra">
+            <div class="form-grid-2">
+              <div>
+                <label for="driverPurpose">Motivo do transporte</label>
+                <select id="driverPurpose">
+                  <option value="Veterinário">Veterinário</option>
+                  <option value="Tosquia / Banho">Tosquia / Banho</option>
+                  <option value="Passeio num sítio específico">Passeio num sítio específico</option>
+                  <option value="Outra deslocação">Outra deslocação</option>
+                </select>
+              </div>
+              <div>
+                <label for="driverTrip">Trajeto</label>
+                <select id="driverTrip">
+                  <option value="Só ida">Só ida</option>
+                  <option value="Ida e volta">Ida e volta</option>
+                  <option value="Ida, espera e volta">Ida, espera e volta</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <label for="driverRoute">Recolha e destino em Coimbra</label>
+              <input type="text" id="driverRoute" placeholder="Ex.: Casa em Celas até Clínica Vet na Solum" />
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top: 12px;">
+            <div>
+              <label for="clientName">O teu nome</label>
+              <input type="text" id="clientName" placeholder="Ex.: Mariana" required />
+            </div>
+            <div>
+              <label for="clientZone">Zona / Distância em Coimbra</label>
+              <input type="text" id="clientZone" placeholder="Ex.: Baixa / até 5 km" />
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label for="clientNotes">Notas rápidas (opcional)</label>
+            <input type="text" id="clientNotes" placeholder="Nome do patudo, rotinas ou algum detalhe..." />
+          </div>
+
+          <div class="summary-strip">
+            <div>
+              <div class="note-small" id="summaryLabel">Estado: Pendente de confirmação</div>
+              <div class="note-small" id="summaryDetail">Dog Walking · 30 min · Manhã (08h–12h)</div>
+            </div>
+            <div class="price-big" id="estimatedPrice">5 €</div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-wa">Enviar por WhatsApp</button>
+            <button type="button" id="sendEmailBtn" class="btn-mail">Enviar por Email</button>
+          </div>
+
+          <p class="next-step-hint">
+            Ao enviar, a mensagem abre já preenchida. Confirmamos a disponibilidade do bloco o mais rápido possível.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS -->
+  <section id="quem-somos">
+    <div class="container about-grid">
+      <div>
+        <div class="photo-frame-big">
+          <img
+            id="couplePhoto"
+            src="GEM_PHOTO_123305F6-99E2-43D2-BDCA-732CF273CAA3_L0_001_577D96E3-1EB7-4F06-82F4-1EE2B918402E_IMG_0006.jpeg"
+            alt="Nós os dois no sofá com o cão em Coimbra"
+            onerror="handlePhotoError(this)"
+          />
+          <div id="photoFallback" class="photo-fallback">
+            <p style="font-weight: 700; font-size: 1rem;">Fotografia do casal · Patas &amp; Miminhos</p>
+            <p style="font-size: 0.84rem; opacity: 0.85; max-width: 280px; margin-top: 6px;">
+              Se não aparecer automaticamente aqui, podes escolher a foto agora para ver no ecrã:
+            </p>
+            <button type="button" class="btn-upload-photo" onclick="document.getElementById('photoFileInput').click()">
+              📷 Escolher a nossa foto
+            </button>
+          </div>
+        </div>
+        <input type="file" id="photoFileInput" accept="image/*" style="display: none;" onchange="previewUploadedPhoto(event)" />
+      </div>
+
+      <div class="about-copy">
+        <span class="section-kicker">Quem somos</span>
+        <h2>Um casal de Coimbra que trata cada animal como família.</h2>
+        <p>
+          Somos nós que fazemos os passeios, as visitas, as dormidas e as viagens de carro. Conhecemos bem as rotinas de cães, gatos e pequenos exóticos e cuidamos de cada patudo com calma e proximidade.
+        </p>
+        <p>
+          O nosso Instagram <strong>@patasemiminhos_</strong> mostra o dia a dia e os detalhes; este site serve para pedires a tua marcação de forma rápida e direta.
+        </p>
+
+        <div class="about-highlights">
+          <div class="mini-box">
+            <strong>Sem intermediários</strong>
+            <span>Falaste connosco, somos nós que vamos.</span>
+          </div>
+          <div class="mini-box">
+            <strong>Exóticos incluídos</strong>
+            <span>Mesmos valores de cães e gatos.</span>
+          </div>
+          <div class="mini-box">
+            <strong>Pet Driver</strong>
+            <span>Carro próprio em Coimbra e arredores.</span>
+          </div>
+          <div class="mini-box">
+            <strong>Horários flexíveis</strong>
+            <span>Escolhes o bloco que faz sentido para ti.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="services-wrap">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Serviços</span>
+        <h2>O que fazemos em Coimbra</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="srv-card">
+          <div>
+            <span class="srv-icon">🐕</span>
+            <h3>Dog Walking</h3>
+            <div class="srv-price">Desde 5 € (30, 45 ou 60 min)</div>
+            <p>Passeios ao ritmo do teu cão com recolha e entrega em casa, água e atualização no fim.</p>
+          </div>
+          <button type="button" class="btn-pick" onclick="selectService('Dog Walking')">Marcar passeio</button>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <span class="srv-icon">🏠</span>
+            <h3>Visitas ao Domicílio</h3>
+            <div class="srv-price">Desde 6 € (30, 45 ou 60 min)</div>
+            <p>Comida, água fresca, limpeza/caixa de areia, companhia e fotos durante a visita.</p>
+          </div>
+          <button type="button" class="btn-pick" onclick="selectService('Visita ao domicílio')">Marcar visita</button>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <span class="srv-icon">🌙</span>
+            <h3>Petsitting com Dormida</h3>
+            <div class="srv-price">21 € / noite (20h–8h)</div>
+            <p>Acompanhamento noturno e rotinas tranquilas para não alterar o espaço do animal.</p>
+          </div>
+          <button type="button" class="btn-pick" onclick="selectService('Petsitting com dormida')">Marcar dormida</button>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <span class="srv-icon">🐰</span>
+            <h3>Animais Exóticos</h3>
+            <div class="srv-price">Mesmo preçário (cães e gatos)</div>
+            <p>Coelhos, hamsters, porquinhos-da-Índia, furões e outros exóticos, com os mesmos valores.</p>
+          </div>
+          <button type="button" class="btn-pick" onclick="selectService('Visita ao domicílio', 'Animal exótico')">Marcar exótico</button>
+        </article>
+
+        <article class="srv-card featured">
+          <div>
+            <span class="srv-icon">🚗</span>
+            <h3>Pet Driver</h3>
+            <div class="srv-price">Sob consulta · Carro próprio</div>
+            <p>Levamos qualquer animal ao veterinário, tosquia, banhos ou a um passeio específico à tua escolha.</p>
+          </div>
+          <button type="button" class="btn-pick" onclick="selectService('Pet Driver')">Marcar transporte</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREÇÁRIO -->
+  <section id="precos">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Preçário</span>
+        <h2>Valores claros</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Dog Walking</h3>
+          <div class="price-row"><span>30 minutos</span><strong>5 €</strong></div>
+          <div class="price-row"><span>45 minutos</span><strong>6 €</strong></div>
+          <div class="price-row"><span>60 minutos</span><strong>8 €</strong></div>
+        </div>
+
+        <div class="price-card">
+          <h3>Visitas ao Domicílio</h3>
+          <div class="price-row"><span>30 minutos</span><strong>6 €</strong></div>
+          <div class="price-row"><span>45 minutos</span><strong>7 €</strong></div>
+          <div class="price-row"><span>60 minutos</span><strong>9 €</strong></div>
+        </div>
+
+        <div class="price-card">
+          <h3>Dormida &amp; Pet Driver</h3>
+          <div class="price-row"><span>Noite (20h–8h)</span><strong>21 €</strong></div>
+          <div class="price-row"><span>Exóticos (visita / noite)</span><strong>Igual a cães/gatos</strong></div>
+          <div class="price-row"><span>Pet Driver</span><strong>Sob consulta</strong></div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        📍 Deslocações até 5 km incluídas · Entre 5 e 10 km a combinar · Animais extra e Pet Driver sob consulta.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Patas &amp; Miminhos · Coimbra</strong> —
+        <a href="tel:+351916271123">916 271 123</a> ·
+        <a href="mailto:geral.patasemiminhos@gmail.com">geral.patasemiminhos@gmail.com</a> ·
+        <a href="https://instagram.com/patasemiminhos_" target="_blank" rel="noopener">@patasemiminhos_</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "351916271123";
+    const EMAIL_ADDRESS = "geral.patasemiminhos@gmail.com";
+
+    const durationOptionsByService = {
+      "Dog Walking": [
+        { label: "30 minutos (5 €)", price: "5 €" },
+        { label: "45 minutos (6 €)", price: "6 €" },
+        { label: "60 minutos (8 €)", price: "8 €" }
+      ],
+      "Visita ao domicílio": [
+        { label: "30 minutos (6 €)", price: "6 €" },
+        { label: "45 minutos (7 €)", price: "7 €" },
+        { label: "60 minutos (9 €)", price: "9 €" }
+      ],
+      "Petsitting com dormida": [
+        { label: "1 noite · 20h–8h (21 €)", price: "21 €" },
+        { label: "Várias noites (a calcular)", price: "Desde 21 €" }
+      ],
+      "Pet Driver": [
+        { label: "Trajeto / Serviço (sob consulta)", price: "Sob consulta" }
+      ]
+    };
+
+    const serviceSelect = document.getElementById("serviceType");
+    const durationSelect = document.getElementById("durationOption");
+    const petTypeSelect = document.getElementById("petType");
+    const slotSelect = document.getElementById("slotInput");
+    const dateInput = document.getElementById("dateInput");
+    const driverExtra = document.getElementById("driverExtra");
+    const estimatedPriceEl = document.getElementById("estimatedPrice");
+    const summaryDetailEl = document.getElementById("summaryDetail");
+
+    // Define data de hoje por defeito
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.value = today;
+
+    function populateDurations() {
+      const srv = serviceSelect.value;
+      const opts = durationOptionsByService[srv] || [];
+      durationSelect.innerHTML = "";
+      opts.forEach((opt) => {
+        const option = document.createElement("option");
+        option.value = opt.label;
+        option.dataset.price = opt.price;
+        option.textContent = opt.label;
+        durationSelect.appendChild(option);
+      });
+
+      if (srv === "Pet Driver") {
+        driverExtra.classList.add("active");
+      } else {
+        driverExtra.classList.remove("active");
+      }
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const selectedOpt = durationSelect.options[durationSelect.selectedIndex];
+      const price = selectedOpt ? selectedOpt.dataset.price : "Sob consulta";
+      estimatedPriceEl.textContent = price;
+      summaryDetailEl.textContent = `${serviceSelect.value} · ${durationSelect.value} · ${slotSelect.value}`;
+    }
+
+    function selectService(serviceName, petName = null) {
+      serviceSelect.value = serviceName;
+      if (petName) {
+        petTypeSelect.value = petName;
+      }
+      populateDurations();
+      document.getElementById("marcar").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function buildMessage() {
+      const name = document.getElementById("clientName").value.trim() || "Cliente";
+      const pet = petTypeSelect.value;
+      const srv = serviceSelect.value;
+      const dur = durationSelect.value;
+      const date = dateInput.value || "A combinar";
+      const slot = slotSelect.value;
+      const zone = document.getElementById("clientZone").value.trim() || "Coimbra";
+      const notes = document.getElementById("clientNotes").value.trim();
+
+      let lines = [
+        `Olá Patas & Miminhos! Queria pedir uma marcação:`,
+        `• Nome: ${name}`,
+        `• Animal: ${pet}`,
+        `• Serviço: ${srv} (${dur})`,
+        `• Dia e bloco: ${date} | ${slot}`,
+        `• Zona: ${zone}`
+      ];
+
+      if (srv === "Pet Driver") {
+        const purpose = document.getElementById("driverPurpose").value;
+        const trip = document.getElementById("driverTrip").value;
+        const route = document.getElementById("driverRoute").value.trim() || "A combinar";
+        lines.push(`• Pet Driver: ${purpose} (${trip}) — ${route}`);
+      }
+
+      if (notes) {
+        lines.push(`• Notas: ${notes}`);
+      }
+
+      lines.push(`Estado: Pendente de confirmação.`);
+      return lines.join("\n");
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const text = encodeURIComponent(buildMessage());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+    });
+
+    document.getElementById("sendEmailBtn").addEventListener("click", function () {
+      const subject = encodeURIComponent(`Marcação Patas & Miminhos — ${serviceSelect.value}`);
+      const body = encodeURIComponent(buildMessage());
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    });
+
+    serviceSelect.addEventListener("change", populateDurations);
+    durationSelect.addEventListener("change", updateSummary);
+    slotSelect.addEventListener("change", updateSummary);
+
+    // Fotografia do casal: tenta carregar automaticamente e permite pré-visualizar se necessário
+    const candidatePhotos = [
+      "GEM_PHOTO_123305F6-99E2-43D2-BDCA-732CF273CAA3_L0_001_577D96E3-1EB7-4F06-82F4-1EE2B918402E_IMG_0006.jpeg",
+      "IMG_0006.jpeg",
+      "foto-casal.jpg"
+    ];
+    let photoIdx = 0;
+
+    function handlePhotoError(imgEl) {
+      photoIdx += 1;
+      if (photoIdx < candidatePhotos.length) {
+        imgEl.src = candidatePhotos[photoIdx];
+      } else {
+        imgEl.style.display = "none";
+        document.getElementById("photoFallback").classList.remove("hidden");
+      }
+    }
+
+    function previewUploadedPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgEl = document.getElementById("couplePhoto");
+        imgEl.src = e.target.result;
+        imgEl.style.display = "block";
+        document.getElementById("photoFallback").classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      const imgEl = document.getElementById("couplePhoto");
+      if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+        document.getElementById("photoFallback").classList.add("hidden");
+      }
+      populateDurations();
+    });
+  </script>
+</body>
+</html>
