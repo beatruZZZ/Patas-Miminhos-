@@ -1003,9 +1003,9 @@
         { label: "Várias noites (a calcular)", price: "Desde 21 €" }
       ],
       "Pet Driver": [
-        { label: "Trajeto / Serviço (sob consulta)", price: "Sob consulta" }
-      ]
-    };
+        { label: "Trajeto / Serviço (sob consulta)", price: "Sob 
+      
+  
 
     const serviceSelect = document.getElementById("serviceType");
     const durationSelect = document.getElementById("durationOption");
@@ -1105,37 +1105,18 @@
     serviceSelect.addEventListener("change", populateDurations);
     durationSelect.addEventListener("change", updateSummary);
     slotSelect.addEventListener("change", updateSummary);
-
-    // Fotografia do casal: tenta carregar automaticamente e permite pré-visualizar se necessário
-    const candidatePhotos = [
-      "GEM_PHOTO_123305F6-99E2-43D2-BDCA-732CF273CAA3_L0_001_577D96E3-1EB7-4F06-82F4-1EE2B918402E_IMG_0006.jpeg",
-      "IMG_0006.jpeg",
-      "foto-casal.jpg"
-    ];
-    let photoIdx = 0;
-
-    function handlePhotoError(imgEl) {
-      photoIdx += 1;
-      if (photoIdx < candidatePhotos.length) {
-        imgEl.src = candidatePhotos[photoIdx];
-      } else {
-        imgEl.style.display = "none";
-        document.getElementById("photoFallback").classList.remove("hidden");
-      }
-    }
-
-    function previewUploadedPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const imgEl = document.getElementById("couplePhoto");
-        imgEl.src = e.target.result;
-        imgEl.style.display = "block";
-        document.getElementById("photoFallback").classList.add("hidden");
-      };
-      reader.readAsDataURL(file);
-    }
+// Fotografia fixa do casal
+window.addEventListener("DOMContentLoaded", function () {
+  const imgEl = document.getElementById("couplePhoto");
+  if (imgEl) {
+    imgEl.src = "IMG_0006.jpeg";
+    imgEl.style.display = "block";
+  }
+  const fallbackEl = document.getElementById("photoFallback");
+  if (fallbackEl) {
+    fallbackEl.classList.add("hidden");
+  }
+});
 
     window.addEventListener("DOMContentLoaded", function () {
       const imgEl = document.getElementById("couplePhoto");
