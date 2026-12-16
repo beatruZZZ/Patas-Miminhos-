@@ -646,6 +646,8 @@
       text-decoration: none;
       font-weight: 700;
     }
+      input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 46px; box-sizing: border-box; }
+    .booking-box form > div, .booking-box form > div > div { min-width: 0; }
   </style>
 </head>
 <body>
@@ -761,7 +763,7 @@
               </select>
 <div id="timeWrap">
 <span style="display:block;font-weight:700;margin-bottom:4px">A que horas?</span>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
 <label for="timeFrom">Entre as<input type="time" id="timeFrom" /></label>
 <label for="timeTo">e as<input type="time" id="timeTo" /></label>
 </div>
@@ -840,10 +842,8 @@
           <img
             id="couplePhoto"
             src="IMG_0006.jpeg"
-            alt="Nós os dois no sofá com o cão em Coimbra"
-            style="width: 100%; height: auto; object-fit: contain; display: block;"
-            
-          />
+            alt="Nós os dois no sofá com o cão em Coimbra" />
+        </div>
           
         
       </div>
@@ -1152,9 +1152,6 @@ window.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("DOMContentLoaded", function () {
       const imgEl = document.getElementById("couplePhoto");
-      if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
-        document.getElementById("photoFallback").classList.add("hidden");
-      }
       populateDurations();
     });
   </script>
