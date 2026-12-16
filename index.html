@@ -648,6 +648,10 @@
     }
       input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 46px; box-sizing: border-box; }
     .booking-box form > div, .booking-box form > div > div { min-width: 0; }
+      /* iPhone: data e horas do mesmo tamanho das outras caixas */
+    .booking-box select, .booking-box input[type="text"], .booking-box input[type="date"], .booking-box input[type="time"] { height: 44px; min-height: 44px; }
+    .booking-box input[type="date"], .booking-box input[type="time"] { padding: 0; line-height: 41px; text-align: center; overflow: hidden; }
+    input::-webkit-date-and-time-value { margin: 0; text-align: center; }
   </style>
 </head>
 <body>
