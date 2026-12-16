@@ -691,11 +691,14 @@
     <div class="container hero-grid">
       <div>
         <span class="pill-tag">🐾 Coimbra e arredores</span>
-        <h1>Marcação simples para quem cuida do teu <em>patudo</em>.</h1>
+        <p class="quick-badge" style="display:inline-block;margin-bottom:10px;background:var(--mustard);color:var(--petrol)">Passeios a preço de lançamento até 2 de fevereiro</p>
+<h1>Marcação simples para quem cuida do teu <em>patudo</em>.</h1>
         <p class="lead">
-          Passeios, visitas ao domicílio, dormida, exóticos e transporte <strong>Pet Driver</strong>. Escolhe o dia e o horário/bloco que precisas e envia o pedido num instante.
+          Passeios, visitas ao domicílio, dormida, exóticos e transporte <strong>Pet Driver</strong>. Escolhe o dia e a hora que te dá jeito e envia o pedido num instante.
         </p>
         <div class="quick-badges">
+<span class="quick-badge">✓ Oferecemos sempre uma visita ao domicílio</span>
+<span class="quick-badge">✓ Fotografias para o tutor</span>
           <span class="quick-badge">✓ Até 5 km incluídos</span>
           <span class="quick-badge">✓ Exóticos ao mesmo preço</span>
           <span class="quick-badge">✓ Carro próprio (Pet Driver)</span>
@@ -705,7 +708,7 @@
       <div class="booking-box">
         <div class="booking-header">
           <h2>Pedir Marcação</h2>
-          <span class="status-open">Agenda aberta · Escolhe o bloco</span>
+          <span class="status-open">Agenda aberta · Pede em 1 minuto</span>
         </div>
 
         <form id="bookingForm">
@@ -733,24 +736,36 @@
 
           <div class="form-grid-3" style="margin-top: 12px;">
             <div id="durationWrap">
-              <label for="durationOption">Duração / Bloco</label>
+              <label for="durationOption">Duração</label>
               <select id="durationOption"></select>
             </div>
 
             <div>
-              <label for="dateInput">Dia pretendido</label>
+              <label for="dateInput">Dia (ou primeiro dia)</label>
               <input type="date" id="dateInput" required />
+<label style="display:block;margin-top:8px"><input type="checkbox" id="multiDay" style="width:auto" onchange="document.getElementById('endWrap').hidden=!this.checked; if(!this.checked){document.getElementById('dateEnd').value=''; updateSummary();}" /> Preciso de vários dias</label>
+<div id="endWrap" hidden>
+<label for="dateEnd">Último dia</label>
+<input type="date" id="dateEnd" />
+</div>
             </div>
 
             <div>
-              <label for="slotInput">Horário / Bloco</label>
-              <select id="slotInput">
+              
+              <select id="slotInput" hidden style="display:none">
                 <option value="Manhã (08h–12h)">Manhã (08h–12h)</option>
                 <option value="Almoço / Meio-dia (12h–15h)">Almoço / Meio-dia (12h–15h)</option>
                 <option value="Tarde (15h–19h)">Tarde (15h–19h)</option>
                 <option value="Fim de tarde / Início de noite (18h–21h)">Fim de tarde (18h–21h)</option>
                 <option value="Noite / Dormida (20h–08h)">Noite / Dormida (20h–08h)</option>
               </select>
+<div id="timeWrap">
+<span style="display:block;font-weight:700;margin-bottom:4px">A que horas?</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<label for="timeFrom">Entre as<input type="time" id="timeFrom" /></label>
+<label for="timeTo">e as<input type="time" id="timeTo" /></label>
+</div>
+</div>
             </div>
           </div>
 
@@ -791,14 +806,14 @@
             </div>
           </div>
 
-          <div style="margin-top: 12px;">
+          <div hidden>
             <label for="clientNotes">Notas rápidas (opcional)</label>
             <input type="text" id="clientNotes" placeholder="Nome do patudo, rotinas ou algum detalhe..." />
           </div>
 
           <div class="summary-strip">
             <div>
-              <div class="note-small" id="summaryLabel">Estado: Pendente de confirmação</div>
+              <div class="note-small" id="summaryLabel">Resumo do pedido</div>
               <div class="note-small" id="summaryDetail">Dog Walking · 30 min · Manhã (08h–12h)</div>
             </div>
             <div class="price-big" id="estimatedPrice">5 €</div>
@@ -810,7 +825,7 @@
           </div>
 
           <p class="next-step-hint">
-            Ao enviar, a mensagem abre já preenchida. Confirmamos a disponibilidade do bloco o mais rápido possível.
+            Ao enviar, a mensagem abre já preenchida. Confirmamos a disponibilidade o mais rápido possível.
           </p>
         </form>
       </div>
@@ -826,7 +841,7 @@
             id="couplePhoto"
             src="IMG_0006.jpeg"
             alt="Nós os dois no sofá com o cão em Coimbra"
-            style=“width: 100%; height: auto; object-fit: contain; display: block;”
+            style="width: 100%; height: auto; object-fit: contain; display: block;"
             
           />
           
@@ -858,7 +873,7 @@
           </div>
           <div class="mini-box">
             <strong>Horários flexíveis</strong>
-            <span>Escolhes o bloco que faz sentido para ti.</span>
+            <span>Escolhes a hora que te dá jeito.</span>
           </div>
         </div>
       </div>
@@ -879,7 +894,7 @@
             <span class="srv-icon">🐕</span>
             <h3>Dog Walking</h3>
             <div class="srv-price">Desde 5 € (30, 45 ou 60 min)</div>
-            <p>Passeios ao ritmo do teu cão com recolha e entrega em casa, água e atualização no fim.</p>
+            <p>Passeios ao ritmo do teu cão com recolha e entrega em casa, água, fotografias durante o passeio e atualização no fim.</p>
           </div>
           <button type="button" class="btn-pick" onclick="selectService('Dog Walking')">Marcar passeio</button>
         </article>
@@ -889,7 +904,7 @@
             <span class="srv-icon">🏠</span>
             <h3>Visitas ao Domicílio</h3>
             <div class="srv-price">Desde 6 € (30, 45 ou 60 min)</div>
-            <p>Comida, água fresca, limpeza/caixa de areia, companhia e fotos durante a visita.</p>
+            <p>Comida, água fresca, limpeza/caixa de areia, companhia e brincadeiras. Enviamos fotografias e uma atualização no final.</p>
           </div>
           <button type="button" class="btn-pick" onclick="selectService('Visita ao domicílio')">Marcar visita</button>
         </article>
@@ -938,6 +953,7 @@
       <div class="pricing-grid">
         <div class="price-card">
           <h3>Dog Walking</h3>
+<p style="margin-bottom:8px">Preço de lançamento até 2 de fevereiro</p>
           <div class="price-row"><span>30 minutos</span><strong>5 €</strong></div>
           <div class="price-row"><span>45 minutos</span><strong>6 €</strong></div>
           <div class="price-row"><span>60 minutos</span><strong>8 €</strong></div>
@@ -995,9 +1011,9 @@
         { label: "Várias noites (a calcular)", price: "Desde 21 €" }
       ],
       "Pet Driver": [
-        { label: "Trajeto / Serviço (sob consulta)", price: "Sob 
-      
-  
+        { label: "Trajeto / Serviço (sob consulta)", price: "Sob consulta" }
+      ]
+    };
 
     const serviceSelect = document.getElementById("serviceType");
     const durationSelect = document.getElementById("durationOption");
@@ -1029,14 +1045,29 @@
       } else {
         driverExtra.classList.remove("active");
       }
+      document.getElementById("timeWrap").hidden = srv === "Petsitting com dormida";
       updateSummary();
+    }
+
+    function dateEndText() {
+      const end = document.getElementById("dateEnd").value;
+      return end && end > dateInput.value ? ` até ${end}` : "";
+    }
+
+    function intervalText() {
+      const from = document.getElementById("timeFrom").value;
+      const to = document.getElementById("timeTo").value;
+      if (serviceSelect.value === "Petsitting com dormida") return " (20h–8h)";
+      if (from && to) return ` (das ${from} às ${to})`;
+      if (from) return ` (a partir das ${from})`;
+      return to ? ` (até às ${to})` : "";
     }
 
     function updateSummary() {
       const selectedOpt = durationSelect.options[durationSelect.selectedIndex];
       const price = selectedOpt ? selectedOpt.dataset.price : "Sob consulta";
-      estimatedPriceEl.textContent = price;
-      summaryDetailEl.textContent = `${serviceSelect.value} · ${durationSelect.value} · ${slotSelect.value}`;
+      estimatedPriceEl.textContent = dateEndText() && serviceSelect.value !== "Pet Driver" && serviceSelect.value !== "Petsitting com dormida" ? `${price} / dia` : price;
+      summaryDetailEl.textContent = `${serviceSelect.value} · ${durationSelect.value}${intervalText()}`;
     }
 
     function selectService(serviceName, petName = null) {
@@ -1046,6 +1077,10 @@
       }
       populateDurations();
       document.getElementById("marcar").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function markPending() {
+      document.getElementById("summaryLabel").textContent = "Estado: Pendente de confirmação";
     }
 
     function buildMessage() {
@@ -1063,7 +1098,7 @@
         `• Nome: ${name}`,
         `• Animal: ${pet}`,
         `• Serviço: ${srv} (${dur})`,
-        `• Dia e bloco: ${date} | ${slot}`,
+        `• Dia e bloco: ${date}${dateEndText()}${intervalText()}`,
         `• Zona: ${zone}`
       ];
 
@@ -1085,18 +1120,23 @@
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const text = encodeURIComponent(buildMessage());
+      markPending();
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
     });
 
     document.getElementById("sendEmailBtn").addEventListener("click", function () {
       const subject = encodeURIComponent(`Marcação Patas & Miminhos — ${serviceSelect.value}`);
       const body = encodeURIComponent(buildMessage());
+      markPending();
       window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
     });
 
     serviceSelect.addEventListener("change", populateDurations);
     durationSelect.addEventListener("change", updateSummary);
     slotSelect.addEventListener("change", updateSummary);
+    ["timeFrom", "timeTo"].forEach((id) => document.getElementById(id).addEventListener("change", updateSummary));
+    document.getElementById("dateEnd").addEventListener("change", updateSummary);
+    dateInput.addEventListener("change", updateSummary);
 // Fotografia fixa do casal
 window.addEventListener("DOMContentLoaded", function () {
   const imgEl = document.getElementById("couplePhoto");
